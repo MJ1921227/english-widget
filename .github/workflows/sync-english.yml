@@ -1,11 +1,6 @@
 name: Sync daily English widget
 on:
-  schedule:
-    - cron: '10 15 * * *' # 00:10 KST every day
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/sync-english.yml'
 permissions:
   contents: write
 concurrency:
@@ -13,6 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
+    if: ${{ false }} # Disabled at user request
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
